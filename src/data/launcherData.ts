@@ -62,6 +62,14 @@ export const LAUNCHER_ROUTES: readonly LauncherRouteMeta[] = [
     inMainNav: true
   },
   {
+    path: '/cleanup',
+    navLabel: 'Cleanup Tool',
+    seoTitle: 'RaggieSoft Cleanup | Portable Book & Account Remover',
+    seoDescription:
+      'Download the standalone RaggieSoft Cleanup utility to remove leftover downloaded books, music, and broken shortcuts on shared computers without installing.',
+    inMainNav: true
+  },
+  {
     path: '/faq',
     navLabel: 'Questions & Tips',
     seoTitle: 'Questions & Offline Reading Tips | RaggieSoft Launcher',
@@ -215,6 +223,9 @@ export const OVERVIEW_PILLARS: readonly LauncherFeaturePillar[] = [
   }
 ] as const;
 
+export const CLEANUP_DOWNLOAD_URL =
+  'https://assets.raggiesoft.com/desktop-apps/windows/utilities/raggiesoft-cleanup/RaggieSoftCleanup.exe';
+
 export const UPDATE_HIGHLIGHTS: readonly LauncherFeaturePillar[] = [
   {
     icon: '🔄',
@@ -222,7 +233,7 @@ export const UPDATE_HIGHLIGHTS: readonly LauncherFeaturePillar[] = [
     body: 'Click "Check for Updates" inside RaggieSoft Launcher—or inside the About window of any RaggieSoft app—to check all of your installed RaggieSoft apps in one step.'
   },
   {
-    icon: '🪄',
+    icon: '🎛️',
     title: 'Step-by-Step or One-Click Quiet Mode',
     body: 'Prefer seeing every setup screen? Leave Quick Install unchecked. Prefer updating in a single click? Turn on Quick Install inside Launcher for smooth, hands-free updates.'
   },
@@ -258,6 +269,11 @@ export const LAUNCHER_FAQS: readonly FaqEntry[] = [
     question: 'How do I check how much disk space my offline books and albums are using?',
     answer:
       'Look at the bottom bar of RaggieSoft Launcher: it shows the exact size of your downloaded offline library alongside one-click buttons to open the folder or clear cached downloads whenever you want.'
+  },
+  {
+    question: 'What if someone else removed a RaggieSoft app on our shared computer, and I still have downloaded books or music in my account?',
+    answer:
+      'Grab our standalone RaggieSoft Cleanup tool on the Cleanup Tool page! It runs right from your Downloads folder without installing anything and lets you remove leftover downloaded books, music albums, caches, and broken shortcuts from your own account—even without an administrator password.'
   },
   {
     question: 'Where can I see the full map of every RaggieSoft website and story world?',

@@ -23,6 +23,7 @@
  */
 
 import {
+  CLEANUP_DOWNLOAD_URL,
   LAUNCHER_FAQS,
   LAUNCHER_IMAGES,
   LAUNCHER_ROUTES,
@@ -231,8 +232,48 @@ function renderUpdatesPage(): string {
           </ul>
         </div>
         <div class="fl-btn-row">
-          <a href="/faq" data-local-nav="true" class="fl-btn-primary">Read Common Questions &amp; Tips →</a>
+          <a href="/cleanup" data-local-nav="true" class="fl-btn-primary">🧹 Shared-Computer Cleanup Tool →</a>
+          <a href="/faq" data-local-nav="true" class="fl-btn-secondary">Read Common Questions &amp; Tips</a>
           <a href="https://waystation.raggiesoft.com/realms" class="fl-btn-secondary">🔮 Browse Full RaggieSoft Directory</a>
+        </div>
+      </fluent-card>
+    </section>`;
+}
+
+// Renders `/cleanup` — dedicated consumer download page for the standalone,
+// zero-install `RaggieSoftCleanup.exe` multi-user leftover & book removal tool!
+function renderCleanupPage(): string {
+  return `
+    <section class="fl-section" aria-labelledby="cleanup-heading">
+      <div class="fl-section-head">
+        <span class="fl-eyebrow"><span aria-hidden="true">🧹</span> Standalone Portable Utility • Zero Installation</span>
+        <h1 id="cleanup-heading" style="margin: 0 0 0.4rem; font-size: clamp(1.75rem, 3vw, 2.3rem);">RaggieSoft Cleanup &amp; Shared-Computer Book Remover</h1>
+        <p>
+          Did someone else on your family, school, or shared PC uninstall <em>RaggieSoft Book Reader</em> or
+          <em>The Listening Room</em> while your own user account still has downloaded books or music albums?
+          <strong>RaggieSoft Cleanup</strong> runs right from your Downloads folder—it never installs itself anywhere—and
+          tidies leftover books, caches, broken shortcuts, and account entries in seconds.
+        </p>
+      </div>
+
+      <fluent-card class="fl-card" style="margin-bottom: 2rem;">
+        <div>
+          <span class="fl-status-pill">Signed by RaggieSoft • Runs Instantly</span>
+          <h2>Download Standalone RaggieSoft Cleanup</h2>
+          <p>
+            Save the file below and double-click it whenever you want to tidy your personal account or selectively remove
+            individual offline books and music albums. When you close the window, nothing stays behind on your computer.
+          </p>
+          <ul class="fl-feature-list">
+            <li><strong>Does Not Install Anywhere:</strong> Portable single-file tool—just run it from Downloads and delete it when you are done.</li>
+            <li><strong>Made for Shared Computers:</strong> Works inside your own personal user account without needing an administrator password.</li>
+            <li><strong>Safe by Default:</strong> Pre-checks only leftover items from apps that are no longer installed; keeps your bookmarks, reading progress, and still-installed apps untouched unless you choose to include them.</li>
+            <li><strong>Selective Book &amp; Album Remover:</strong> Switch to the <em>Books &amp; Music</em> tab anytime to remove individual downloaded books or albums one by one.</li>
+          </ul>
+        </div>
+        <div class="fl-btn-row">
+          <a href="${esc(CLEANUP_DOWNLOAD_URL)}" download="RaggieSoftCleanup.exe" class="fl-btn-primary">⬇ Download RaggieSoft Cleanup (RaggieSoftCleanup.exe)</a>
+          <a href="/updates" data-local-nav="true" class="fl-btn-secondary">← Back to Easy Updates &amp; Safety</a>
         </div>
       </fluent-card>
     </section>`;
@@ -298,9 +339,11 @@ export function renderRoute(rawPath: string): { html: string; normalizedPath: st
         ? renderAppsPage()
         : path === '/updates'
           ? renderUpdatesPage()
-          : path === '/faq'
-            ? renderFaqPage()
-            : render404Page();
+          : path === '/cleanup'
+            ? renderCleanupPage()
+            : path === '/faq'
+              ? renderFaqPage()
+              : render404Page();
 
   const shellHtml = `
     <header class="fl-header">
