@@ -659,12 +659,13 @@ PERFORMANCE OF THIS SOFTWARE.
     </div>`}function $l(){return`
     <section class="fl-hero" aria-labelledby="hero-heading">
       <div>
-        <span class="fl-eyebrow"><span aria-hidden="true">🚀</span> All-In-One RaggieSoft Desktop Home</span>
-        <h1 id="hero-heading">One Calm Desktop Hub for Every RaggieSoft Book, Album &amp; Game.</h1>
+        <span class="fl-eyebrow"><span aria-hidden="true">🏠</span> RaggieSoft Home • Everyday Reading, Music &amp; Games</span>
+        <h1 id="hero-heading">One Calm Home for Every RaggieSoft Book, Album &amp; Game.</h1>
         <p class="fl-lead">
-          <strong>RaggieSoft Launcher</strong> brings <em>Book Reader</em>, <em>The Listening Room</em>,
-          <em>RaggieSoft Backstage</em>, and <em>StoreTrainer</em> together in one clean, friendly window—so you can
-          install, open, update, and manage offline downloads without creating an account or cluttering your computer.
+          Welcome to <strong>RaggieSoft Home</strong>—our family of account-free, everyday apps built for enjoying
+          stories, music, and classic games at your own pace. <strong>RaggieSoft Launcher</strong> brings
+          <em>Book Reader</em>, <em>The Listening Room</em>, <em>RaggieSoft Backstage</em>, and <em>StoreTrainer</em>
+          together in one clean, friendly window so you can install, open, update, and manage offline downloads effortlessly.
         </p>
         <div class="fl-btn-row">
           <a href="/apps" data-local-nav="true" class="fl-btn-primary">Explore Included Desktop Apps →</a>
@@ -851,7 +852,7 @@ PERFORMANCE OF THIS SOFTWARE.
           <img src="${w(wl.logoSvg)}" alt="" width="40" height="40" class="fl-brand-icon" />
           <span>
             <span class="fl-brand-title">RaggieSoft Launcher</span>
-            <span class="fl-brand-sub">Desktop App Hub for Books, Music &amp; Games</span>
+            <span class="fl-brand-sub">RaggieSoft Home • Books, Music &amp; Games</span>
           </span>
         </a>
 
@@ -899,8 +900,9 @@ PERFORMANCE OF THIS SOFTWARE.
       <div class="fl-container">
         <div class="fl-btn-row" style="justify-content: space-between;">
           <div>
-            <strong>RaggieSoft Launcher</strong> • Companion web portals:
-            <a href="https://raggiesoft.com">RaggieSoft Home</a> •
+            <strong>RaggieSoft Home</strong> (Launcher &amp; Everyday Apps) • Companion portals:
+            <a href="https://raggiesoft.com">RaggieSoft Hub</a> •
+            <a href="https://raggiesoftstudio.com">RaggieSoft Studio</a> •
             <a href="https://waystation.raggiesoft.com/realms">Global Directory (Waystation)</a> •
             <a href="https://jessica.raggiesoft.com">Project Stories (Jessica)</a> •
             <a href="https://michaelpragsdale.com">Creator Portfolio</a>
@@ -915,7 +917,7 @@ PERFORMANCE OF THIS SOFTWARE.
         </div>
 
         <div class="fl-disclaimer" role="note" aria-label="Fictitious Persons and Entities Disclaimer">
-          <strong>Work of Fiction Disclaimer:</strong> While <strong>RaggieSoft Launcher</strong> and its companion desktop applications are real software tools created by <strong>Michael P. Ragsdale</strong>, all narrative characters, bands, biographies, universities (including CPI, VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT, CVTA), in-universe legal filings, and any entity with “LLC”, “Trust”, or “Holdings” in its name across RaggieSoft’s creative works are works of fiction. Any resemblance to actual persons, living or dead, or real-world entities is purely coincidental.
+          <strong>Work of Fiction Disclaimer:</strong> While <strong>RaggieSoft Home</strong>, <strong>RaggieSoft Launcher</strong>, and its companion desktop applications are real software tools created by <strong>Michael P. Ragsdale</strong> (as unincorporated personal imprints alongside <strong>RaggieSoft Studio</strong>), all narrative characters, bands, biographies, universities (including CPI, VDU, The Forgers, and The Crucible), corporations (including OmniCorp, Apex Records, Prairie Coachworks, and Sainte-Claire), transit agencies (BRT, CVTA), in-universe legal filings, and any entity with “LLC”, “Trust”, or “Holdings” in its name across RaggieSoft’s creative works are works of fiction. Any resemblance to actual persons, living or dead, or real-world entities is purely coincidental.
         </div>
       </div>
     </footer>`,normalizedPath:e}}/**
