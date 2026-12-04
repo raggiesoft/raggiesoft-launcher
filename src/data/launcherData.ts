@@ -163,7 +163,7 @@ export const MANAGED_DESKTOP_APPS: readonly ManagedDesktopApp[] = [
   },
   {
     id: 'storetrainer',
-    title: 'RaggieSoft StoreTrainer 2.0',
+    title: 'RaggieSoft StoreTrainer',
     imprint: 'PC Game & Trainer Organizer',
     category: 'games',
     categoryBadge: 'PC Games & Trainers',
