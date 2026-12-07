@@ -310,7 +310,7 @@ function render404Page(): string {
           <h1 id="not-found-heading" style="margin: 0.35rem 0 0.6rem;">That Page Isn’t in RaggieSoft Launcher</h1>
           <p>
             We couldn’t find a page at this web address. Head back to the RaggieSoft Launcher overview below,
-            or visit Nolan &amp; Gwen at <strong>The Uncharted Waystation</strong> to search every corner of RaggieSoft!
+            or visit Nolan, Gwen &amp; Mallory at <strong>The Uncharted Waystation</strong> to search every corner of RaggieSoft!
           </p>
         </div>
         <div class="fl-btn-row">
