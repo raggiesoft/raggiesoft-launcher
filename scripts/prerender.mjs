@@ -100,16 +100,21 @@ function buildSeoHead({ seoTitle, seoDescription, canonicalUrl, noindex = false 
     ...(noindex ? [] : [`<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`]),
     `<link rel="icon" type="image/svg+xml" href="${escapeHtml(FAVICON_SVG)}" />`,
     `<meta property="og:type" content="website" />`,
+    `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:site_name" content="RaggieSoft Launcher" />`,
+    `<meta property="og:logo" content="https://assets.raggiesoft.com/raggiesoft-launcher/images/launcher-icon.png" />`,
     `<meta property="og:title" content="${escapeHtml(seoTitle)}" />`,
     `<meta property="og:description" content="${escapeHtml(seoDescription)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
     `<meta property="og:image" content="${escapeHtml(OG_IMAGE)}" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, The Listening Room, Backstage, and StoreTrainer" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(seoTitle)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(seoDescription)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(OG_IMAGE)}" />`,
+    `<meta name="twitter:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, The Listening Room, Backstage, and StoreTrainer" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
   ].join('\n    ');
 }
