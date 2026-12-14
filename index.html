@@ -11,10 +11,29 @@
         if (savedScheme === 'light' || savedScheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedScheme;
         }
+        var locMatch = (document.cookie || '').match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
+        var rawLoc = locMatch && locMatch[1] ? decodeURIComponent(locMatch[1]) : (localStorage.getItem('rs_valdaura_locale') || 'en-us');
+        var locNorm = String(rawLoc || 'en-us').trim().toLowerCase().replace(/_/g, '-');
+        var locMap = { 'en-us': 'en-US', 'x-valdauran': 'x-valdauran', 'fr-ca': 'fr-CA', 'en-gb': 'en-GB', 'en-ca': 'en-CA', 'de': 'de', 'fr': 'fr', 'cs': 'cs', 'la': 'la' };
+        var bcpLang = locMap[locNorm] || 'en-US';
+        var locKey = locMap[locNorm] ? locNorm : 'en-us';
+        var root = document.documentElement;
+        root.setAttribute('lang', bcpLang);
+        root.setAttribute('data-site-locale', locKey);
+        if (locKey === 'x-valdauran') {
+          root.setAttribute('translate', 'no');
+          root.classList.add('notranslate');
+          var ntMeta = document.createElement('meta');
+          ntMeta.setAttribute('name', 'google');
+          ntMeta.setAttribute('content', 'notranslate');
+          ntMeta.setAttribute('data-rs-valdauran-notranslate', '1');
+          document.head.appendChild(ntMeta);
+        }
       } catch (e) {}
     </script>
     <!--SSR_HEAD-->
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261121e" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214a" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261214a" />
     <link rel="stylesheet" href="/src/styles/launcher.css" />
     <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) + Social Click-ID Attribution -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
@@ -78,6 +97,7 @@
     <div id="launcher-app"><!--SSR_OUTLET--></div>
 
     <script type="module" src="/src/entry-client.ts"></script>
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261121e" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261214a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261214a" defer></script>
   </body>
 </html>

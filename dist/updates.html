@@ -11,6 +11,24 @@
         if (savedScheme === 'light' || savedScheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedScheme;
         }
+        var locMatch = (document.cookie || '').match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
+        var rawLoc = locMatch && locMatch[1] ? decodeURIComponent(locMatch[1]) : (localStorage.getItem('rs_valdaura_locale') || 'en-us');
+        var locNorm = String(rawLoc || 'en-us').trim().toLowerCase().replace(/_/g, '-');
+        var locMap = { 'en-us': 'en-US', 'x-valdauran': 'x-valdauran', 'fr-ca': 'fr-CA', 'en-gb': 'en-GB', 'en-ca': 'en-CA', 'de': 'de', 'fr': 'fr', 'cs': 'cs', 'la': 'la' };
+        var bcpLang = locMap[locNorm] || 'en-US';
+        var locKey = locMap[locNorm] ? locNorm : 'en-us';
+        var root = document.documentElement;
+        root.setAttribute('lang', bcpLang);
+        root.setAttribute('data-site-locale', locKey);
+        if (locKey === 'x-valdauran') {
+          root.setAttribute('translate', 'no');
+          root.classList.add('notranslate');
+          var ntMeta = document.createElement('meta');
+          ntMeta.setAttribute('name', 'google');
+          ntMeta.setAttribute('content', 'notranslate');
+          ntMeta.setAttribute('data-rs-valdauran-notranslate', '1');
+          document.head.appendChild(ntMeta);
+        }
       } catch (e) {}
     </script>
     <title>One-Click Updates &amp; Safe Uninstalls | RaggieSoft Launcher</title>
@@ -37,7 +55,8 @@
     <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-launcher/images/og-launcher.jpg" />
     <meta name="twitter:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, The Listening Room, Backstage, and StoreTrainer" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://launcher.raggiesoft.com/#software","name":"RaggieSoft Launcher","url":"https://launcher.raggiesoft.com/","applicationCategory":"UtilitiesApplication, MultimediaApplication","operatingSystem":"Windows","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","@id":"https://michaelpragsdale.com/#michael-ragsdale","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebSite","@id":"https://launcher.raggiesoft.com/#website","url":"https://launcher.raggiesoft.com/","name":"RaggieSoft Launcher Portal"},{"@type":"WebPage","@id":"https://launcher.raggiesoft.com/updates#webpage","url":"https://launcher.raggiesoft.com/updates","name":"One-Click Updates & Safe Uninstalls | RaggieSoft Launcher","description":"See how RaggieSoft Launcher and the built-in Software Update Wizard keep your apps current while protecting your saved books, music, and games.","isPartOf":{"@id":"https://launcher.raggiesoft.com/#website"},"about":{"@id":"https://launcher.raggiesoft.com/#software"}}]}</script>
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261121e" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214a" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261214a" />
     <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) + Social Click-ID Attribution -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
     <script>
@@ -78,7 +97,7 @@
         if (socialEvt) gtag('event', 'social_click_arrival', socialEvt);
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BmLJ5QNj.js"></script>
+    <script type="module" crossorigin src="/assets/index-BvUXJgYq.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-KNuwV9Qi.css">
   </head>
   <body>
@@ -139,6 +158,7 @@
               <li><a href="/updates" data-local-nav="true" class="fl-nav-link" aria-current="page">Easy Updates &amp; Safety</a></li>
               <li><a href="/cleanup" data-local-nav="true" class="fl-nav-link">Cleanup Tool</a></li>
               <li><a href="/faq" data-local-nav="true" class="fl-nav-link">Questions &amp; Tips</a></li>
+              <li><a href="https://settings.raggiesoft.com" class="fl-nav-link">⚙️ Settings</a></li>
             </ul>
           </nav>
           <button type="button" id="fl-theme-toggle" class="fl-theme-btn" aria-label="Switch between light and dark color scheme">
@@ -185,10 +205,7 @@
       <fluent-card class="fl-card">
         <div>
           <h2>Express Setup vs. Custom Setup — Your Choice Every Time</h2>
-          <p>
-            Inspired by classic desktop setup wizards that respected power users while staying effortless for newcomers,
-            every RaggieSoft installer offers two clear paths right after the open-culture license screen:
-          </p>
+          <p>Inspired by classic desktop setup wizards that respected experienced users while staying effortless for newcomers, every RaggieSoft installer offers two clear paths right after the open-culture license screen:</p>
           <ul class="fl-feature-list">
             <li><strong>Express Setup (Recommended):</strong> Skips straight to installing with standard Start Menu shortcuts and default settings in a single click.</li>
             <li><strong>Custom Setup:</strong> Lets you pick a custom installation folder, choose Desktop &amp; Start Menu shortcuts, pre-load offline books, or customize double-click behavior in StoreTrainer.</li>
@@ -211,6 +228,7 @@
           <div>
             <strong>RaggieSoft Home</strong> (Launcher &amp; Everyday Apps) • Companion portals:
             <a href="https://raggiesoft.com">RaggieSoft Hub</a> •
+            <a href="https://settings.raggiesoft.com">RaggieSoft Settings</a> •
             <a href="https://raggiesoftstudio.com">RaggieSoft Studio</a> •
             <a href="https://waystation.raggiesoft.com/realms">Global Directory (Waystation)</a> •
             <a href="https://jessica.raggiesoft.com">Project Stories (Jessica)</a> •
@@ -231,6 +249,7 @@
       </div>
     </footer></div>
 
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261121e" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261214a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261214a" defer></script>
   </body>
 </html>

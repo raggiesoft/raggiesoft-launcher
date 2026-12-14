@@ -11,6 +11,24 @@
         if (savedScheme === 'light' || savedScheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedScheme;
         }
+        var locMatch = (document.cookie || '').match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
+        var rawLoc = locMatch && locMatch[1] ? decodeURIComponent(locMatch[1]) : (localStorage.getItem('rs_valdaura_locale') || 'en-us');
+        var locNorm = String(rawLoc || 'en-us').trim().toLowerCase().replace(/_/g, '-');
+        var locMap = { 'en-us': 'en-US', 'x-valdauran': 'x-valdauran', 'fr-ca': 'fr-CA', 'en-gb': 'en-GB', 'en-ca': 'en-CA', 'de': 'de', 'fr': 'fr', 'cs': 'cs', 'la': 'la' };
+        var bcpLang = locMap[locNorm] || 'en-US';
+        var locKey = locMap[locNorm] ? locNorm : 'en-us';
+        var root = document.documentElement;
+        root.setAttribute('lang', bcpLang);
+        root.setAttribute('data-site-locale', locKey);
+        if (locKey === 'x-valdauran') {
+          root.setAttribute('translate', 'no');
+          root.classList.add('notranslate');
+          var ntMeta = document.createElement('meta');
+          ntMeta.setAttribute('name', 'google');
+          ntMeta.setAttribute('content', 'notranslate');
+          ntMeta.setAttribute('data-rs-valdauran-notranslate', '1');
+          document.head.appendChild(ntMeta);
+        }
       } catch (e) {}
     </script>
     <title>RaggieSoft Cleanup | Portable Book &amp; Account Remover</title>
@@ -37,7 +55,8 @@
     <meta name="twitter:image" content="https://assets.raggiesoft.com/raggiesoft-launcher/images/og-launcher.jpg" />
     <meta name="twitter:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, The Listening Room, Backstage, and StoreTrainer" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","@id":"https://launcher.raggiesoft.com/#software","name":"RaggieSoft Launcher","url":"https://launcher.raggiesoft.com/","applicationCategory":"UtilitiesApplication, MultimediaApplication","operatingSystem":"Windows","softwareVersion":"1.0.0","license":"https://opensource.org/licenses/MIT","author":{"@type":"Person","@id":"https://michaelpragsdale.com/#michael-ragsdale","name":"Michael P. Ragsdale","url":"https://michaelpragsdale.com"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebSite","@id":"https://launcher.raggiesoft.com/#website","url":"https://launcher.raggiesoft.com/","name":"RaggieSoft Launcher Portal"},{"@type":"WebPage","@id":"https://launcher.raggiesoft.com/cleanup#webpage","url":"https://launcher.raggiesoft.com/cleanup","name":"RaggieSoft Cleanup | Portable Book & Account Remover","description":"Download the standalone RaggieSoft Cleanup utility to remove leftover downloaded books, music, and broken shortcuts on shared computers without installing.","isPartOf":{"@id":"https://launcher.raggiesoft.com/#website"},"about":{"@id":"https://launcher.raggiesoft.com/#software"}}]}</script>
-    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261121e" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-network.css?v=20261214a" />
+    <link rel="stylesheet" href="https://assets.raggiesoft.com/common/css/raggiesoft-settings.css?v=20261214a" />
     <!-- Google Analytics 4 (GA4) Telemetry Integration (G-P9RG9JVYB6) + Social Click-ID Attribution -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-P9RG9JVYB6"></script>
     <script>
@@ -78,7 +97,7 @@
         if (socialEvt) gtag('event', 'social_click_arrival', socialEvt);
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BmLJ5QNj.js"></script>
+    <script type="module" crossorigin src="/assets/index-BvUXJgYq.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-KNuwV9Qi.css">
   </head>
   <body>
@@ -139,6 +158,7 @@
               <li><a href="/updates" data-local-nav="true" class="fl-nav-link">Easy Updates &amp; Safety</a></li>
               <li><a href="/cleanup" data-local-nav="true" class="fl-nav-link" aria-current="page">Cleanup Tool</a></li>
               <li><a href="/faq" data-local-nav="true" class="fl-nav-link">Questions &amp; Tips</a></li>
+              <li><a href="https://settings.raggiesoft.com" class="fl-nav-link">⚙️ Settings</a></li>
             </ul>
           </nav>
           <button type="button" id="fl-theme-toggle" class="fl-theme-btn" aria-label="Switch between light and dark color scheme">
@@ -155,22 +175,14 @@
       <div class="fl-section-head">
         <span class="fl-eyebrow"><span aria-hidden="true">🧹</span> Standalone Portable Utility • Zero Installation</span>
         <h1 id="cleanup-heading" style="margin: 0 0 0.4rem; font-size: clamp(1.75rem, 3vw, 2.3rem);">RaggieSoft Cleanup &amp; Shared-Computer Book Remover</h1>
-        <p>
-          Did someone else on your family, school, or shared PC uninstall <em>RaggieSoft Book Reader</em> or
-          <em>The Listening Room</em> while your own user account still has downloaded books or music albums?
-          <strong>RaggieSoft Cleanup</strong> runs right from your Downloads folder—it never installs itself anywhere—and
-          tidies leftover books, caches, broken shortcuts, and account entries in seconds.
-        </p>
+        <p>Did someone else on your family, school, or shared PC uninstall <em>RaggieSoft Book Reader</em> or <em>The Listening Room</em> while your own user account still has downloaded books or music albums? <strong>RaggieSoft Cleanup</strong> runs right from your Downloads folder—it never installs itself anywhere—and tidies leftover books, caches, broken shortcuts, and account entries in seconds.</p>
       </div>
 
       <fluent-card class="fl-card" style="margin-bottom: 2rem;">
         <div>
           <span class="fl-status-pill">Signed by RaggieSoft • Runs Instantly</span>
           <h2>Download Standalone RaggieSoft Cleanup</h2>
-          <p>
-            Save the file below and double-click it whenever you want to tidy your personal account or selectively remove
-            individual offline books and music albums. When you close the window, nothing stays behind on your computer.
-          </p>
+          <p>Save the file below and double-click it whenever you want to tidy your personal account or selectively remove individual offline books and music albums. When you close the window, nothing stays behind on your computer.</p>
           <ul class="fl-feature-list">
             <li><strong>Does Not Install Anywhere:</strong> Portable single-file tool—just run it from Downloads and delete it when you are done.</li>
             <li><strong>Made for Shared Computers:</strong> Works inside your own personal user account without needing an administrator password.</li>
@@ -193,6 +205,7 @@
           <div>
             <strong>RaggieSoft Home</strong> (Launcher &amp; Everyday Apps) • Companion portals:
             <a href="https://raggiesoft.com">RaggieSoft Hub</a> •
+            <a href="https://settings.raggiesoft.com">RaggieSoft Settings</a> •
             <a href="https://raggiesoftstudio.com">RaggieSoft Studio</a> •
             <a href="https://waystation.raggiesoft.com/realms">Global Directory (Waystation)</a> •
             <a href="https://jessica.raggiesoft.com">Project Stories (Jessica)</a> •
@@ -213,6 +226,7 @@
       </div>
     </footer></div>
 
-    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261121e" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-settings.js?v=20261214a" defer></script>
+    <script src="https://assets.raggiesoft.com/common/js/raggiesoft-network.js?v=20261214a" defer></script>
   </body>
 </html>
