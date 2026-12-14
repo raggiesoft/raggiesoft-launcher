@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-US" data-site-locale="en-us">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,24 +11,12 @@
         if (savedScheme === 'light' || savedScheme === 'dark') {
           document.querySelector('meta[name="color-scheme"]').content = savedScheme;
         }
-        var locMatch = (document.cookie || '').match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
-        var rawLoc = locMatch && locMatch[1] ? decodeURIComponent(locMatch[1]) : (localStorage.getItem('rs_valdaura_locale') || 'en-us');
-        var locNorm = String(rawLoc || 'en-us').trim().toLowerCase().replace(/_/g, '-');
-        var locMap = { 'en-us': 'en-US', 'x-valdauran': 'x-valdauran', 'fr-ca': 'fr-CA', 'en-gb': 'en-GB', 'en-ca': 'en-CA', 'de': 'de', 'fr': 'fr', 'cs': 'cs', 'la': 'la' };
-        var bcpLang = locMap[locNorm] || 'en-US';
-        var locKey = locMap[locNorm] ? locNorm : 'en-us';
         var root = document.documentElement;
-        root.setAttribute('lang', bcpLang);
-        root.setAttribute('data-site-locale', locKey);
-        if (locKey === 'x-valdauran') {
-          root.setAttribute('translate', 'no');
-          root.classList.add('notranslate');
-          var ntMeta = document.createElement('meta');
-          ntMeta.setAttribute('name', 'google');
-          ntMeta.setAttribute('content', 'notranslate');
-          ntMeta.setAttribute('data-rs-valdauran-notranslate', '1');
-          document.head.appendChild(ntMeta);
-        }
+        root.setAttribute('lang', 'en-US');
+        root.setAttribute('data-site-locale', 'en-us');
+        localStorage.removeItem('rs_valdaura_locale');
+        document.cookie = 'rs_valdaura_locale=; Path=/; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        document.cookie = 'rs_valdaura_locale=; Domain=.raggiesoft.com; Path=/; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; Secure';
       } catch (e) {}
     </script>
     <title>RaggieSoft Cleanup | Portable Book &amp; Account Remover</title>
@@ -97,7 +85,7 @@
         if (socialEvt) gtag('event', 'social_click_arrival', socialEvt);
       })();
     </script>
-    <script type="module" crossorigin src="/assets/index-BvUXJgYq.js"></script>
+    <script type="module" crossorigin src="/assets/index-DeKXthWc.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-KNuwV9Qi.css">
   </head>
   <body>

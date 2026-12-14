@@ -34,7 +34,6 @@ import { LAUNCHER_ROUTES, type AppCategory } from './data/launcherData';
 import {
   getLauncherStrings,
   LAUNCHER_BCP47,
-  normalizeLauncherLocale,
   type LauncherLocale
 } from './data/launcherI18n';
 import { normalizeLauncherPath, renderAppsGridHtml, renderRoute } from './entry-server';
@@ -47,47 +46,19 @@ provideFluentDesignSystem().register(
   fluentDivider()
 );
 
-// Step 2: Detect & Synchronize Active 9-Language Network Locale.
+// Step 2: Enforce Canonical `en-US` Document State.
 function detectActiveLocale(): LauncherLocale {
-  const win = window as unknown as {
-    RaggieSoftI18n?: { getLocale?: () => string };
-  };
-  if (win.RaggieSoftI18n && typeof win.RaggieSoftI18n.getLocale === 'function') {
-    return normalizeLauncherLocale(win.RaggieSoftI18n.getLocale());
-  }
-  try {
-    const m = (document.cookie || '').match(/(?:^|;\s*)rs_valdaura_locale=([^;]+)/);
-    if (m && m[1]) return normalizeLauncherLocale(decodeURIComponent(m[1]));
-  } catch {}
-  try {
-    const ls = localStorage.getItem('rs_valdaura_locale');
-    if (ls) return normalizeLauncherLocale(ls);
-  } catch {}
   return 'en-us';
 }
 
-let activeLocale: LauncherLocale = detectActiveLocale();
+const activeLocale: LauncherLocale = detectActiveLocale();
 
 function syncDocumentLocale(locale: LauncherLocale, normalizedPath: string): void {
   const root = document.documentElement;
   root.setAttribute('lang', LAUNCHER_BCP47[locale] || 'en-US');
-  root.setAttribute('data-site-locale', locale);
-  const existingMeta = document.querySelector('meta[name="google"][data-rs-valdauran-notranslate]');
-  if (locale === 'x-valdauran') {
-    root.setAttribute('translate', 'no');
-    root.classList.add('notranslate');
-    if (!existingMeta && document.head) {
-      const meta = document.createElement('meta');
-      meta.setAttribute('name', 'google');
-      meta.setAttribute('content', 'notranslate');
-      meta.setAttribute('data-rs-valdauran-notranslate', '1');
-      document.head.appendChild(meta);
-    }
-  } else {
-    if (root.getAttribute('translate') === 'no') root.removeAttribute('translate');
-    root.classList.remove('notranslate');
-    existingMeta?.parentNode?.removeChild(existingMeta);
-  }
+  root.setAttribute('data-site-locale', 'en-us');
+  root.removeAttribute('translate');
+  root.classList.remove('notranslate');
 
   const s = getLauncherStrings(locale);
   const skipEl = document.querySelector<HTMLAnchorElement>('a.fl-skip-link[href="#main-content"]');
@@ -273,21 +244,7 @@ window.addEventListener('storage', (ev) => {
   }
 });
 
-// Listen for live language changes from `.rs-network-bar` or `raggiesoft-settings.js`
-window.addEventListener('rs:locale-change', (ev: Event) => {
-  const customEv = ev as CustomEvent<{ locale?: string }>;
-  const nextLocale = normalizeLauncherLocale(customEv.detail?.locale || detectActiveLocale());
-  if (nextLocale !== activeLocale) {
-    activeLocale = nextLocale;
-    navigateToRoute(normalizeLauncherPath(window.location.pathname), false, true);
-  }
-});
-
-// Initialize on boot: if visitor's remembered locale is non-`en-us`, immediately re-render in their language!
+// Initialize on boot in canonical `en-US`
 const initialPath = normalizeLauncherPath(window.location.pathname);
-if (activeLocale !== 'en-us') {
-  navigateToRoute(initialPath, false, false);
-} else {
-  syncDocumentLocale(activeLocale, initialPath);
-  bindInteractiveControls();
-}
+syncDocumentLocale(activeLocale, initialPath);
+bindInteractiveControls();
