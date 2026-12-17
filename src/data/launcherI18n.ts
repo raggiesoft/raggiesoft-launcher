@@ -1,22 +1,14 @@
 /**
  * @license MIT
  * ============================================================================
- * src/data/launcherI18n.ts — 9-Language Consumer Dictionary for Launcher Portal
+ * src/data/launcherI18n.ts — `en-US` Consumer Copy Dictionary for Launcher Portal
  * Property: https://launcher.raggiesoft.com (raggiesoft-launcher)
  * ============================================================================
- * PLAIN-ENGLISH OVERVIEW (100-LEVEL MULTILINGUAL ARCHITECTURE GUIDE):
+ * PLAIN-ENGLISH OVERVIEW (100-LEVEL COPY ARCHITECTURE GUIDE):
  *   What does this file do?
- *     Provides full 9-language translations (`en-us`, `x-valdauran`, `fr-ca`,
- *     `en-gb`, `en-ca`, `de`, `fr`, `cs`, `la`) for `launcher.raggiesoft.com`
- *     so visitors switching languages anywhere across RaggieSoft see every
- *     navigation item, headline, app card, search filter, update guide,
- *     cleanup page, FAQ, theme button, and footer translated immediately with
- *     slug-free URLs and zero page reloads.
- *
- *   Valdauràn Protection Rule:
- *     Whenever `x-valdauran` is active, `syncLauncherDocumentLocale()` stamps
- *     `lang="x-valdauran" translate="no" class="notranslate"` on `<html>` plus
- *     `<meta name="google" content="notranslate">` in `<head>`.
+ *     Provides the unified English (`en-US`) consumer UI copy, navigation
+ *     labels, app card summaries, search filters, update guides, cleanup page
+ *     copy, and FAQs for `launcher.raggiesoft.com`.
  * ============================================================================
  */
 
