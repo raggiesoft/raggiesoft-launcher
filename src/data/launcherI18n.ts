@@ -150,13 +150,13 @@ const EN_US: LauncherUiStrings = {
   heroEyebrow: 'RaggieSoft Home • Everyday Reading, Music & Games',
   heroTitle: 'One Calm Home for Every RaggieSoft Book, Album & Game.',
   heroLeadHtml:
-    'Welcome to <strong>RaggieSoft Home</strong>—our family of account-free, everyday apps built for enjoying stories, music, and classic games at your own pace. <strong>RaggieSoft Launcher</strong> brings <em>Book Reader</em>, <em>The Listening Room</em>, <em>RaggieSoft Backstage</em>, <em>RaggieSoft Settings</em>, and <em>StoreTrainer</em> together in one clean, friendly window so you can install, open, update, and manage offline downloads effortlessly.',
+    'Welcome to <strong>RaggieSoft Home</strong>—our family of account-free, everyday apps built for enjoying stories, music, and classic games at your own pace. <strong>RaggieSoft Launcher</strong> brings <em>Book Reader</em>, <em>RaggieSoft Engine Room</em>, <em>RaggieSoft Backstage</em>, <em>RaggieSoft Settings</em>, and <em>StoreTrainer</em> together in one clean, friendly window so you can install, open, update, and manage offline downloads effortlessly.',
   heroBtnApps: 'Explore Included Desktop Apps →',
   heroBtnUpdates: 'How One-Click Updates Work',
   heroBtnSettings: '⚙️ Open RaggieSoft Settings',
   heroBtnJessica: '🛡️ Read Jessica’s Story Behind Our Apps',
   previewAria:
-    'Preview of RaggieSoft Launcher showing Book Reader, The Listening Room, Backstage, and StoreTrainer',
+    'Preview of RaggieSoft Launcher showing Book Reader, RaggieSoft Engine Room, Backstage, and StoreTrainer',
   previewTitle: '🚀 RaggieSoft Launcher — Installed & Available Apps',
   readyToOpen: 'Ready to Open',
   pillarsTitle: 'Designed for Readers, Listeners & Everyday Comfort',
@@ -194,7 +194,7 @@ const EN_US: LauncherUiStrings = {
   cleanupEyebrow: 'Standalone Portable Utility • Zero Installation',
   cleanupTitle: 'RaggieSoft Cleanup & Shared-Computer Book Remover',
   cleanupLeadHtml:
-    'Did someone else on your family, school, or shared PC uninstall <em>RaggieSoft Book Reader</em> or <em>The Listening Room</em> while your own user account still has downloaded books or music albums? <strong>RaggieSoft Cleanup</strong> runs right from your Downloads folder—it never installs itself anywhere—and tidies leftover books, caches, broken shortcuts, and account entries in seconds.',
+    'Did someone else on your family, school, or shared PC uninstall <em>RaggieSoft Book Reader</em> or <em>RaggieSoft Engine Room</em> while your own user account still has downloaded books or music albums? <strong>RaggieSoft Cleanup</strong> runs right from your Downloads folder—it never installs itself anywhere—and tidies leftover books, caches, broken shortcuts, and account entries in seconds.',
   cleanupPill: 'Signed by RaggieSoft • Runs Instantly',
   cleanupCardTitle: 'Download Standalone RaggieSoft Cleanup',
   cleanupCardLead:

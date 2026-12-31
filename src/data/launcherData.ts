@@ -23,7 +23,7 @@ export const INDEXNOW_KEY = '726167676965736f6674696e6465786e';
 export const LAUNCHER_IMAGES = {
   iconPng: `${CDN_BASE}/launcher-icon.png`,
   logoSvg: `${CDN_BASE}/launcher-logo.svg`,
-  ogBanner: `${CDN_BASE}/og-launcher.jpg`
+  ogBanner: `${CDN_BASE}/og-launcher.jpg?v=20261231b`
 } as const;
 
 export interface LauncherRouteMeta {
@@ -42,7 +42,7 @@ export const LAUNCHER_ROUTES: readonly LauncherRouteMeta[] = [
     navLabel: 'Overview',
     seoTitle: 'RaggieSoft Launcher | Desktop App Hub for Books & Music',
     seoDescription:
-      'Discover, install, open, and update RaggieSoft Book Reader, The Listening Room, Backstage, and StoreTrainer from one calm, account-free desktop home.',
+      'Discover, install, open, and update RaggieSoft Book Reader, RaggieSoft Engine Room, Backstage, and StoreTrainer from one calm, account-free desktop home.',
     inMainNav: true
   },
   {
@@ -50,7 +50,7 @@ export const LAUNCHER_ROUTES: readonly LauncherRouteMeta[] = [
     navLabel: 'Included Apps',
     seoTitle: 'Desktop Apps in RaggieSoft Launcher | Books, Music & Games',
     seoDescription:
-      'Explore all applications managed by RaggieSoft Launcher: Book Reader, The Listening Room, RaggieSoft Backstage, and StoreTrainer.',
+      'Explore all applications managed by RaggieSoft Launcher: Book Reader, RaggieSoft Engine Room, RaggieSoft Backstage, and StoreTrainer.',
     inMainNav: true
   },
   {
@@ -118,7 +118,7 @@ export const MANAGED_DESKTOP_APPS: readonly ManagedDesktopApp[] = [
     highlights: [
       'Download complete novels with artwork for airplane, commuter, or cabin offline reading.',
       'Customize text size, line spacing, and Daylight, Sepia, or Night reading palettes.',
-      'Jump straight into chapter songs in The Listening Room or bonus notes in Backstage without losing your page.'
+      'Jump straight into chapter songs in RaggieSoft Engine Room or bonus notes in Backstage without losing your page.'
     ],
     webUrl: 'https://books.raggiesoft.com',
     webLabel: 'Open Web Edition (books.raggiesoft.com)',
@@ -127,7 +127,7 @@ export const MANAGED_DESKTOP_APPS: readonly ManagedDesktopApp[] = [
   },
   {
     id: 'listening-room',
-    title: 'The Listening Room',
+    title: 'RaggieSoft Engine Room',
     imprint: 'Engine Room Records',
     category: 'music',
     categoryBadge: 'Music & Sing-Along Lyrics',
@@ -253,7 +253,7 @@ export const LAUNCHER_FAQS: readonly FaqEntry[] = [
   {
     question: 'Do I need to create an account or stay connected to the internet?',
     answer:
-      'Never! None of our desktop apps or websites use accounts, subscriptions, or sign-in walls. Once you download a book in Book Reader or an album in The Listening Room, you can read and listen completely offline.'
+      'Never! None of our desktop apps or websites use accounts, subscriptions, or sign-in walls. Once you download a book in Book Reader or an album in RaggieSoft Engine Room, you can read and listen completely offline.'
   },
   {
     question: 'Can I still read books and listen to music in my web browser without installing anything?',

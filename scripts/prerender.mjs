@@ -30,7 +30,7 @@ const distDir = path.join(projectRoot, 'dist');
 const ssrDir = path.join(projectRoot, '.ssr-temp');
 
 const SITE_ORIGIN = 'https://launcher.raggiesoft.com';
-const OG_IMAGE = 'https://assets.raggiesoft.com/raggiesoft-launcher/images/og-launcher.jpg';
+const OG_IMAGE = 'https://assets.raggiesoft.com/raggiesoft-launcher/images/og-launcher.jpg?v=20261231b';
 const FAVICON_SVG = 'https://assets.raggiesoft.com/raggiesoft-launcher/images/launcher-logo.svg';
 const INDEXNOW_KEY = '726167676965736f6674696e6465786e';
 
@@ -111,12 +111,12 @@ function buildSeoHead({ seoTitle, seoDescription, canonicalUrl, noindex = false 
     `<meta property="og:image:type" content="${String(OG_IMAGE).split(/[?#]/)[0].toLowerCase().endsWith('.png') ? 'image/png' : (String(OG_IMAGE).split(/[?#]/)[0].toLowerCase().endsWith('.webp') ? 'image/webp' : 'image/jpeg')}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, The Listening Room, Backstage, and StoreTrainer" />`,
+    `<meta property="og:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, RaggieSoft Engine Room, Backstage, and StoreTrainer" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(seoTitle)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(seoDescription)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(OG_IMAGE)}" />`,
-    `<meta name="twitter:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, The Listening Room, Backstage, and StoreTrainer" />`,
+    `<meta name="twitter:image:alt" content="RaggieSoft Launcher — One calm home for Book Reader, RaggieSoft Engine Room, Backstage, and StoreTrainer" />`,
     `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
   ].join('\n    ');
 }
